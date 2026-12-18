@@ -9,3 +9,7 @@ coverage/
 
 # Local Netlify folder
 .netlify
+
+# Local Cloudflare bindings and secrets
+.wrangler/
+.dev.vars*

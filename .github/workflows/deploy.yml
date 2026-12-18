@@ -29,7 +29,6 @@ jobs:
         env:
           VITE_BASE: ${{ vars.VITE_BASE || format('/{0}/', github.event.repository.name) }}
           VITE_SITE_URL: ${{ vars.VITE_SITE_URL }}
-          VITE_FORMSPREE_ID: ${{ vars.VITE_FORMSPREE_ID }}
         run: npm run build
 
       - name: Deploy to GitHub Pages

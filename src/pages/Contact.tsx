@@ -1,4 +1,4 @@
-import { React, useState } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import { motion } from "motion/react";
 import {
   Phone,
@@ -7,10 +7,49 @@ import {
   Send,
 } from "lucide-react";
 import { Link } from "react-router-dom";
+import { enquiryLimits, enquiryServices } from "../data/enquiries";
 
 export const Contact = () => {
-  const formId = import.meta.env.VITE_FORMSPREE_ID;
+  const enquiriesEnabled = import.meta.env.VITE_ENABLE_ENQUIRIES === "true";
   const [acceptedPrivacy, setAcceptedPrivacy] = useState(false);
+
+  const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
+  const submission = useRef<{ details: string; id: string } | null>(null);
+  const canSubmit = enquiriesEnabled && acceptedPrivacy && status !== "sending";
+
+  async function submitEnquiry(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!canSubmit) return;
+
+    const form = event.currentTarget;
+    const details = Object.fromEntries(new FormData(form));
+    const snapshot = JSON.stringify(details);
+    if (submission.current?.details !== snapshot) {
+      submission.current = { details: snapshot, id: crypto.randomUUID() };
+    }
+
+    setStatus("sending");
+    try {
+      const response = await fetch("/api/enquiries", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...details, id: submission.current.id, acceptedPrivacy }),
+      });
+      const result = await response.json();
+      if (!response.ok || result.ok !== true) {
+        setStatus("error");
+        return;
+      }
+
+      form.reset();
+      submission.current = null;
+      setAcceptedPrivacy(false);
+      setStatus("success");
+    } catch {
+      setStatus("error");
+    }
+  }
+
   return (
     <div className="pt-20">
       {/* Header */}
@@ -64,22 +103,21 @@ export const Contact = () => {
             className="bg-limestone-surface p-8 md:p-12 rounded-3xl shadow-2xl border border-stone-100"
           >
             <h3 className="text-2xl font-bold mb-8">Request a Free Quote</h3>
-            {!formId && <p className="mb-6 text-stone-600">Online enquiries will open soon.</p>}
+            {!enquiriesEnabled && <p className="mb-6 text-stone-600">Online enquiries will open soon.</p>}
             <form
-              action={formId ? `https://formspree.io/f/${formId}` : undefined}
-              onSubmit={(event) => {
-                if (!formId) event.preventDefault();
-              }}
+              onSubmit={submitEnquiry}
               method="POST"
               className="space-y-6"
             >
               <div className="grid md:grid-cols-2 gap-6">
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-widest text-stone-400 mb-2">
+                  <label htmlFor="enquiry-name" className="block text-xs font-bold uppercase tracking-widest text-stone-400 mb-2">
                     Full Name
                   </label>
                   <input
+                    id="enquiry-name"
                     name="name"
+                    maxLength={enquiryLimits.name}
                     type="text"
                     required
                     className="w-full bg-stone-50 border border-stone-200 rounded-lg px-4 py-3 focus:outline-none focus:border-stone-900 transition-colors"
@@ -87,11 +125,13 @@ export const Contact = () => {
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-widest text-stone-400 mb-2">
+                  <label htmlFor="enquiry-email" className="block text-xs font-bold uppercase tracking-widest text-stone-400 mb-2">
                     Email Address
                   </label>
                   <input
+                    id="enquiry-email"
                     name="email"
+                    maxLength={enquiryLimits.email}
                     type="email"
                     required
                     className="w-full bg-stone-50 border border-stone-200 rounded-lg px-4 py-3 focus:outline-none focus:border-stone-900 transition-colors"
@@ -100,11 +140,13 @@ export const Contact = () => {
                 </div>
               </div>
               <div>
-                <label className="block text-xs font-bold uppercase tracking-widest text-stone-400 mb-2">
+                <label htmlFor="enquiry-phone" className="block text-xs font-bold uppercase tracking-widest text-stone-400 mb-2">
                   Phone Number
                 </label>
                 <input
+                  id="enquiry-phone"
                   name="phone"
+                  maxLength={enquiryLimits.phone}
                   type="tel"
                   required
                   className="w-full bg-stone-50 border border-stone-200 rounded-lg px-4 py-3 focus:outline-none focus:border-stone-900 transition-colors"
@@ -112,26 +154,25 @@ export const Contact = () => {
                 />
               </div>
               <div>
-                <label className="block text-xs font-bold uppercase tracking-widest text-stone-400 mb-2">
+                <label htmlFor="enquiry-service" className="block text-xs font-bold uppercase tracking-widest text-stone-400 mb-2">
                   Service Required
                 </label>
                 <select
+                  id="enquiry-service"
                   name="service"
                   className="w-full bg-stone-50 border border-stone-200 rounded-lg px-4 py-3 focus:outline-none focus:border-stone-900 transition-colors appearance-none"
                 >
-                  <option>Extension</option>
-                  <option>Loft Conversion</option>
-                  <option>Refurbishment</option>
-                  <option>Commercial</option>
-                  <option>Other</option>
+                  {enquiryServices.map((service) => <option key={service}>{service}</option>)}
                 </select>
               </div>
               <div>
-                <label className="block text-xs font-bold uppercase tracking-widest text-stone-400 mb-2">
+                <label htmlFor="enquiry-message" className="block text-xs font-bold uppercase tracking-widest text-stone-400 mb-2">
                   Project Details
                 </label>
                 <textarea
+                  id="enquiry-message"
                   name="message"
+                  maxLength={enquiryLimits.message}
                   rows={4}
                   required
                   className="w-full bg-stone-50 border border-stone-200 rounded-lg px-4 py-3 focus:outline-none focus:border-stone-900 transition-colors"
@@ -166,15 +207,19 @@ export const Contact = () => {
 
               <button
                 type="submit"
-                disabled={!formId || !acceptedPrivacy}
+                disabled={!canSubmit}
                 className={`w-full py-4 rounded-lg font-bold flex items-center justify-center gap-2 transition-all ${
-                  formId && acceptedPrivacy
+                  canSubmit
                     ? "bg-stone-900 text-white hover:bg-stone-800"
                     : "bg-stone-200 text-stone-400 cursor-not-allowed"
                 }`}
               >
-                Send Message <Send size={18} />
+                {status === "sending" ? "Sending…" : "Send Message"} <Send size={18} />
               </button>
+              <div aria-live="polite">
+                {status === "success" && <p>Your enquiry has been received.</p>}
+                {status === "error" && <p>We couldn’t send your enquiry. Check your details and try again.</p>}
+              </div>
             </form>
           </motion.div>
         </div>

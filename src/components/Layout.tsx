@@ -9,7 +9,8 @@ import fullLogoImg from "../images/tosap-logo.png";
 
 export const Navbar = () => {
   const [isOpen, setIsOpen] = React.useState(false);
-  const location = useLocation();
+  const { pathname } = useLocation();
+  const activePath = pathname.replace(/\/$/, "") || "/";
 
   const navItems = [
     { name: "Home", path: "/" },
@@ -52,7 +53,7 @@ export const Navbar = () => {
               <Link
                 key={item.path}
                 to={item.path}
-                className={`text-sm font-medium transition-colors hover:text-stone-600 ${location.pathname === item.path ? "text-stone-900 underline decoration-bronze decoration-2 underline-offset-8" : "text-stone-500"}`}
+                className={`text-sm font-medium transition-colors hover:text-stone-600 ${activePath === item.path ? "text-stone-900 underline decoration-bronze decoration-2 underline-offset-8" : "text-stone-500"}`}
               >
                 {item.name}
               </Link>
