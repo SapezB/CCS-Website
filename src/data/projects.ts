@@ -39,7 +39,7 @@ export const projectsData: Project[] = [
     location: "Hackney, London",
     year: "2023",
     desc: "A stylish yet eccentric refurbishment of a Hackney property.",
-    fullDesc: "One of our favourite projects – a stylish yet eccentric refurbishment of this Hackney property which brings in much character. The project involved a significant rear extension and a complete overhaul of the existing structure to create a unique family home.",
+    fullDesc: "A stylish refurbishment that brought character to this Hackney property. The project involved a significant rear extension and a complete overhaul of the existing structure to create a unique family home.",
     mainImage: "https://picsum.photos/seed/proj2/1200/800",
     gallery: [
       "https://picsum.photos/seed/proj2-1/800/600",
@@ -57,7 +57,7 @@ export const projectsData: Project[] = [
     location: "Central London",
     year: "2024",
     desc: "Commercial refurbishment in a central London basement.",
-    fullDesc: "In late 2024, we completed a commercial refurbishment in a central London basement, providing lots of life, energy and splendour. The challenge was to transform a dark, subterranean space into a vibrant, functional studio environment.",
+    fullDesc: "This commercial refurbishment took place in a central London basement in late 2024. The challenge was to transform a dark, subterranean space into a vibrant, functional studio environment.",
     mainImage: "https://picsum.photos/seed/proj3/1200/800",
     gallery: [
       "https://picsum.photos/seed/proj3-1/800/600",
@@ -75,7 +75,7 @@ export const projectsData: Project[] = [
     location: "Edgware, London",
     year: "2023",
     desc: "Transforming a previously unused space into a stylish new master suite.",
-    fullDesc: "Edgware Loft Conversion: A Stylish New Space Our team recently completed a stunning loft conversion in Edgware, transforming a previously unused attic into a luxurious master suite complete with a walk-in wardrobe and en-suite bathroom.",
+    fullDesc: "This Edgware loft conversion transformed a previously unused attic into a luxurious master suite complete with a walk-in wardrobe and en-suite bathroom.",
     mainImage: "https://picsum.photos/seed/proj4/1200/800",
     gallery: [
       "https://picsum.photos/seed/proj4-1/800/600",
@@ -93,7 +93,7 @@ export const projectsData: Project[] = [
     location: "Kilburn, London",
     year: "2024",
     desc: "Comprehensive renovation transforming a property into a modern sanctuary.",
-    fullDesc: "Kilburn Transformation: A Modern Sanctuary Our team recently completed a comprehensive renovation of a property in Kilburn, transforming it into a bright, contemporary home that respects its Victorian heritage while offering modern comfort.",
+    fullDesc: "A comprehensive renovation transformed this Kilburn property into a bright, contemporary home that respects its Victorian heritage while offering modern comfort.",
     mainImage: "https://picsum.photos/seed/proj5/1200/800",
     gallery: [
       "https://picsum.photos/seed/proj5-1/800/600",
@@ -111,7 +111,7 @@ export const projectsData: Project[] = [
     location: "Golders Green, London",
     year: "2023",
     desc: "Reimagining a classic London residence with modern functionality.",
-    fullDesc: "A Classic London Residence, Reimagined Our team recently undertook a comprehensive interior renovation of a stunning property in Golders Green. The project focused on creating a seamless flow between the indoor and outdoor spaces.",
+    fullDesc: "This classic Golders Green home underwent a comprehensive interior renovation. The project focused on creating a seamless flow between the indoor and outdoor spaces.",
     mainImage: "https://picsum.photos/seed/proj6/1200/800",
     gallery: [
       "https://picsum.photos/seed/proj6-1/800/600",

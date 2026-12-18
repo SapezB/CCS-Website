@@ -24,7 +24,7 @@ export const Services = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
           >
-            <h1 className="heading-serif text-5xl md:text-7xl mb-6 text-sky-900">
+            <h1 className="heading-serif text-5xl md:text-7xl mb-6 text-stone-900">
               Our Services
             </h1>
             <p className="text-stone-500 text-xl max-w-2xl">
@@ -57,7 +57,7 @@ export const Services = () => {
                     referrerPolicy="no-referrer"
                   />
                   <div className="absolute inset-0 bg-stone-900/20 group-hover:bg-stone-900/40 transition-colors"></div>
-                  <div className="absolute bottom-6 left-6 bg-white p-4 rounded-xl shadow-lg">
+                  <div className="absolute bottom-6 left-6 bg-limestone-surface p-4 rounded-xl shadow-lg">
                     <Icon size={32} />
                   </div>
                 </div>

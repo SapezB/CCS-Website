@@ -11,12 +11,11 @@ export const PrivacyPolicy = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
           >
-            <h1 className="heading-serif text-5xl md:text-7xl mb-6 text-sky-900">
+            <h1 className="heading-serif text-5xl md:text-7xl mb-6 text-stone-900">
               Privacy Policy
             </h1>
             <p className="text-stone-500 text-xl max-w-2xl">
-              How we handle and protect your data at County Construction Service
-              Ltd.
+              How we handle and protect your data at ToSap Construction Services
             </p>
           </motion.div>
         </div>
@@ -30,7 +29,7 @@ export const PrivacyPolicy = () => {
               <div>
                 <h2 className="heading-serif text-3xl mb-4">Who we are</h2>
                 <p className="text-stone-600 leading-relaxed">
-                  Our website address is: https://www.ccs-london.co.uk.
+                  This website is operated by ToSap Construction Services.
                 </p>
               </div>
 

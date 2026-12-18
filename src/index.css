@@ -4,6 +4,21 @@
 @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-serif: "Playfair Display", serif;
+
+  /* Warm Limestone */
+  --color-limestone-surface: #fffcf7;
+  --color-stone-50: #f7f4ee;
+  --color-stone-100: #eae3d8;
+  --color-stone-200: #ded3c5;
+  --color-stone-300: #cfc0ae;
+  --color-stone-400: #6c6054;
+  --color-stone-500: #66594d;
+  --color-stone-600: #564b41;
+  --color-stone-800: #40372e;
+  --color-stone-900: #262421;
+  --color-bronze: #9c643a;
+  --color-bronze-text: #80502e;
+  --color-bronze-light: #d7a477;
 }
 
 @layer base {
@@ -18,7 +33,7 @@
 }
 
 .glass-nav {
-  @apply bg-white/80 backdrop-blur-md border-b border-stone-200;
+  @apply bg-stone-50/95 backdrop-blur-md border-b border-stone-200;
 }
 
 /* Embla Carousel styles */

@@ -95,7 +95,7 @@ export const About = () => {
             <h1 className="heading-serif text-5xl md:text-7xl mb-6">
               About Us
             </h1>
-            <p className="text-stone-400 text-xl max-w-2xl">
+            <p className="text-stone-300 text-xl max-w-2xl">
               Building Dreams in London for Over a Decade. We’re not just
               builders; we’re a dedicated team of professionals passionate about
               transforming your vision into reality.
@@ -117,7 +117,7 @@ export const About = () => {
             </h2>
             <div className="space-y-6 text-stone-600 text-lg leading-relaxed">
               <p>
-                For over ten years, County Construction Services Ltd. has been
+                For over ten years, ToSap Construction Services has been
                 transforming homes and businesses across London. We’ve built our
                 reputation on a foundation of quality craftsmanship, client
                 focus, and transparent communication.
@@ -208,10 +208,10 @@ export const About = () => {
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16">
             <h2 className="heading-serif text-4xl md:text-5xl mb-4">
-              Why Choose County Construction Service?
+              Why Choose ToSap Construction Services?
             </h2>
-            <p className="text-stone-400 max-w-2xl mx-auto">
-              Choosing the right construction partner is crucial. With CCS you
+            <p className="text-stone-300 max-w-2xl mx-auto">
+              Choosing the right construction partner is crucial. With ToSap you
               gain a partner dedicated to your success.
             </p>
           </div>
@@ -259,7 +259,7 @@ export const About = () => {
               >
                 <div className="text-white mb-6">{f.icon}</div>
                 <h3 className="font-bold text-xl mb-3">{f.title}</h3>
-                <p className="text-stone-400 leading-relaxed">{f.desc}</p>
+                <p className="text-stone-300 leading-relaxed">{f.desc}</p>
               </motion.div>
             ))}
           </div>
@@ -278,7 +278,7 @@ export const About = () => {
           </p>
           <Link
             to="/contact"
-            className="inline-flex items-center gap-3 bg-sky-900 text-white px-10 py-5 rounded-full text-lg font-bold hover:bg-stone-800 transition-all group"
+            className="inline-flex items-center gap-3 bg-stone-900 text-white px-10 py-5 rounded-full text-lg font-bold hover:bg-stone-800 transition-all group"
           >
             Start My Project{" "}
             <ArrowRight className="group-hover:translate-x-2 transition-transform" />

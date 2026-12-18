@@ -1,81 +1,31 @@
-# CCS London — County Construction Service
+# ToSap Construction Services
 
-A modern, high-end web presence for County Construction Service Ltd — a London-based construction and renovation company.
+A React and TypeScript site for a London construction and renovation company, with nine services, six project case studies, and a quote enquiry form.
 
-## Repository overview
+## Local development
 
-- Static React + Vite site showcasing services, projects and contact information.
-- Tech: React, TypeScript, Vite, Tailwind CSS.
+Use Node.js 22.12 or later in the Node 22 release line.
 
-## Live demo
-Deploy to any static host (Netlify, Vercel, GitHub Pages). Example production domain used in metadata: `https://www.ccslondon.co.uk`.
-
-For GitHub Pages deployments, you must set a base path that matches the repository name. Vite uses `base` and React Router uses `basename`:
-
-
-## Getting started
-
-Prerequisites:
-
-- Node.js 18+ and npm
-
-Install and run locally:
-
-```bash
-npm install
+```sh
+npm ci
 npm run dev
-```
-
-Build for production:
-
-```bash
+npm run lint
 npm run build
 npm run preview
 ```
 
+The build writes `dist/`, including HTML entry points for direct links and route-specific sharing metadata. Project slugs and sitemap entries come from `src/data/projects.ts` and `src/data/site.ts`.
 
-### Deployment
+## Deployment
 
-A GitHub Action (`.github/workflows/deploy.yml`) is already configured to run on every push to `main` — it builds the site and publishes the `dist` folder to GitHub Pages. You can also deploy manually with:
+Set these build variables on your host or in an ignored local `.env` file.
 
-```bash
-npm run deploy    # builds and pushes `dist` to the gh-pages branch
-```
+| Variable | Value |
+| --- | --- |
+| `VITE_SITE_URL` | The public HTTPS origin, without a path. This enables canonical URLs, organisation metadata, and sitemap discovery. Preview builds carry a `noindex` tag and use the reserved `tosap.example` domain in the sample sitemap. |
+| `VITE_BASE` | Use `/` for a custom domain or root deployment. For GitHub project Pages, use the repository path with leading and trailing slashes. The workflow defaults to the current repository path. |
+| `VITE_FORMSPREE_ID` | The public Formspree form ID. Submissions are disabled while this is unset. Confirm delivery to the ToSap inbox before launch. |
 
-Ensure the `base` setting in `vite.config.ts` matches your repo name (e.g. `/CCS-Website/`).
+The GitHub Pages workflow runs a type check and build on pushes to `main`, then publishes `dist/` to the `gh-pages` branch. Configure repository variables for the intended deployment and select that branch in Pages settings. Netlify can build with the included `netlify.toml`.
 
-## Project structure
-
-- `index.html` — base HTML with site-wide SEO and JSON-LD schema
-- `src/` — React app source
-  - `pages/` — route pages (Home, About, Services, Projects, Contact, etc.)
-  - `components/` — shared components (`Layout`, `Navbar`, `Footer`)
-  - `data/` — sample project and service data
-  - `images/` — media assets
-
-## SEO and Accessibility
-
-This project includes several SEO improvements:
-
-- Default meta tags (description, keywords, Open Graph, Twitter card) in `index.html`.
-- Dynamic per-route meta (title, description, OG tags, canonical) handled in `src/components/Layout.tsx`.
-- Organization JSON-LD schema and `robots.txt` and a basic `sitemap.xml` at the project root.
-- Image `alt` attributes across pages; consider adding unique OG images per project for richer social previews.
-
-## Contributing
-
-1. Fork the repo
-2. Create a feature branch
-3. Open a PR with a clear description of your changes
-
-## Notes & Next steps
-
-- Consider generating a fully dynamic `sitemap.xml` at build time including all project detail pages.
-- Replace placeholder production domain (`https://www.ccslondon.co.uk`) with the actual domain before publishing.
-- If deploying to GitHub Pages and you encounter a white page, verify that `VITE_BASE` is set correctly and consider using `HashRouter` or a rewrite plugin.
-- Audit image sizes and convert to WebP for performance where appropriate.
-
-## License & Contact
-
-This repo contains example website code. For questions or support, contact: `0796 0925 977` or via the social links in the footer.
-
+Before launch, confirm the public contact details, client portal, company copy, and production domain. Test direct project links and refreshes on the chosen host. If the new site replaces the CCS deployment, configure redirects on the old host once domain ownership and the cutover are confirmed.

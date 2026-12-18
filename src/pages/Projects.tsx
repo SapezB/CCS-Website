@@ -40,26 +40,26 @@ export const Projects = () => {
                 Past Projects
               </h1>
               <p className="text-stone-500 text-xl">
-                A showcase of our finest craftsmanship across London's most
-                prestigious neighborhoods.
+                Previous residential and commercial projects across London that
+                ToSap’s owner worked on.
               </p>
             </div>
             <div className="flex items-center gap-4 bg-stone-100 p-2 rounded-lg">
               <button
                 onClick={() => setFilter("all")}
-                className={`px-4 py-2 rounded shadow-sm text-sm font-bold transition-all ${filter === "all" ? "bg-white text-stone-900" : "text-stone-500 hover:text-stone-900"}`}
+                className={`px-4 py-2 rounded shadow-sm text-sm font-bold transition-all ${filter === "all" ? "bg-limestone-surface text-stone-900" : "text-stone-500 hover:text-stone-900"}`}
               >
                 All Projects
               </button>
               <button
                 onClick={() => setFilter("residential")}
-                className={`px-4 py-2 rounded shadow-sm text-sm font-bold transition-all ${filter === "residential" ? "bg-white text-stone-900" : "text-stone-500 hover:text-stone-900"}`}
+                className={`px-4 py-2 rounded shadow-sm text-sm font-bold transition-all ${filter === "residential" ? "bg-limestone-surface text-stone-900" : "text-stone-500 hover:text-stone-900"}`}
               >
                 Residential
               </button>
               <button
                 onClick={() => setFilter("commercial")}
-                className={`px-4 py-2 rounded shadow-sm text-sm font-bold transition-all ${filter === "commercial" ? "bg-white text-stone-900" : "text-stone-500 hover:text-stone-900"}`}
+                className={`px-4 py-2 rounded shadow-sm text-sm font-bold transition-all ${filter === "commercial" ? "bg-limestone-surface text-stone-900" : "text-stone-500 hover:text-stone-900"}`}
               >
                 Commercial
               </button>
@@ -95,7 +95,7 @@ export const Projects = () => {
                           referrerPolicy="no-referrer"
                         />
                         <div className="absolute inset-0 bg-stone-900/0 group-hover:bg-stone-900/40 transition-all duration-500 flex items-center justify-center opacity-0 group-hover:opacity-100">
-                          <div className="w-16 h-16 bg-white rounded-full flex items-center justify-center text-stone-900 transform scale-50 group-hover:scale-100 transition-transform duration-500">
+                          <div className="w-16 h-16 bg-limestone-surface rounded-full flex items-center justify-center text-stone-900 transform scale-50 group-hover:scale-100 transition-transform duration-500">
                             <ArrowUpRight size={24} />
                           </div>
                         </div>

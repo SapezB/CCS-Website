@@ -145,6 +145,7 @@ export const ProjectDetail = () => {
             <p className="text-stone-600 text-lg leading-relaxed mb-8">
               {project.fullDesc}
             </p>
+            <p className="mt-4 text-stone-600">Previous project that ToSap’s owner worked on.</p>
 
             <div className="grid md:grid-cols-2 gap-8 mb-12">
               {galleryImages.map((img, i) => (
@@ -214,7 +215,7 @@ export const ProjectDetail = () => {
 
               <Link
                 to="/contact"
-                className="w-full bg-sky-900 text-white py-4 rounded-lg font-bold flex items-center justify-center text-center gap-2 hover:bg-stone-800 transition-all"
+                className="w-full bg-stone-900 text-white py-4 rounded-lg font-bold flex items-center justify-center text-center gap-2 hover:bg-stone-800 transition-all"
               >
                 Enquire About Similar Project
               </Link>

@@ -67,23 +67,20 @@ export const Home = () => {
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6 }}
           >
-            <span className="inline-block px-3 py-1 bg-stone-200 text-stone-600 text-[10px] font-bold uppercase tracking-widest rounded-full mb-6">
-              Established 2014
-            </span>
             <h1 className="heading-serif text-5xl md:text-7xl mb-6 leading-[1.1]">
               Building Dreams in{" "}
-              <span className="italic text-sky-800">London</span> for Over a
+              <span className="italic text-bronze-text">London</span> for Over a
               Decade
             </h1>
             <p className="text-stone-600 text-lg md:text-xl mb-8 leading-relaxed max-w-xl">
-              County Construction Service Ltd. crafts exceptional living spaces.
+              ToSap Construction Services crafts exceptional living spaces.
               We’re not just builders; we’re a dedicated team of professionals
               passionate about transforming your vision into reality.
             </p>
             <div className="flex flex-wrap gap-4">
               <Link
                 to="/contact"
-                className="bg-sky-900 text-white px-8 py-4 rounded font-semibold flex items-center gap-2 hover:gap-4 transition-all group"
+                className="bg-stone-900 text-white px-8 py-4 rounded font-semibold flex items-center gap-2 hover:gap-4 transition-all group"
               >
                 Start My Project{" "}
                 <ArrowRight size={18} className="transition-all" />
@@ -138,7 +135,7 @@ export const Home = () => {
                 ))}
               </div>
             </div>
-            <div className="absolute -bottom-6 -left-6 bg-white p-6 rounded-xl shadow-xl hidden md:block border border-stone-100 z-10">
+            <div className="absolute -bottom-6 -left-6 bg-limestone-surface p-6 rounded-xl shadow-xl hidden md:block border border-stone-100 z-10">
               <div className="flex items-center gap-4">
                 <div className="w-12 h-12 bg-stone-100 rounded-full flex items-center justify-center">
                   <Award className="text-stone-900" size={24} />
@@ -160,25 +157,25 @@ export const Home = () => {
         <div className="max-w-7xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
           <div>
             <p className="text-4xl font-bold mb-2">200+</p>
-            <p className="text-stone-400 text-sm uppercase tracking-widest">
+            <p className="text-stone-300 text-sm uppercase tracking-widest">
               Projects Done
             </p>
           </div>
           <div>
             <p className="text-4xl font-bold mb-2">10+</p>
-            <p className="text-stone-400 text-sm uppercase tracking-widest">
+            <p className="text-stone-300 text-sm uppercase tracking-widest">
               Years Exp
             </p>
           </div>
           <div>
             <p className="text-4xl font-bold mb-2">100%</p>
-            <p className="text-stone-400 text-sm uppercase tracking-widest">
+            <p className="text-stone-300 text-sm uppercase tracking-widest">
               Satisfaction
             </p>
           </div>
           <div>
             <p className="text-4xl font-bold mb-2">50+</p>
-            <p className="text-stone-400 text-sm uppercase tracking-widest">
+            <p className="text-stone-300 text-sm uppercase tracking-widest">
               Team Members
             </p>
           </div>
@@ -190,7 +187,7 @@ export const Home = () => {
         <div className="max-w-7xl mx-auto">
           <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
             <div className="max-w-2xl">
-              <h2 className="heading-serif text-4xl md:text-5xl mb-4 text-sky-900">
+              <h2 className="heading-serif text-4xl md:text-5xl mb-4 text-stone-900">
                 Our Core Services
               </h2>
               <p className="text-stone-500">
@@ -258,8 +255,8 @@ export const Home = () => {
       <section className="section-padding bg-stone-100">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16">
-            <h2 className="heading-serif text-4xl md:text-5xl mb-4 text-sky-900">
-              Why Choose CCS?
+            <h2 className="heading-serif text-4xl md:text-5xl mb-4 text-stone-900">
+              Why Choose ToSap?
             </h2>
             <p className="text-stone-500 max-w-2xl mx-auto">
               Choosing the right construction partner is crucial. Here is why
@@ -303,7 +300,7 @@ export const Home = () => {
               <motion.div
                 key={i}
                 whileHover={{ y: -5 }}
-                className="p-8 bg-white border border-stone-200 rounded-2xl hover:shadow-xl transition-all"
+                className="p-8 bg-limestone-surface border border-stone-200 rounded-2xl hover:shadow-xl transition-all"
               >
                 <div className="text-stone-900 mb-6">{f.icon}</div>
                 <h3 className="font-bold text-xl mb-3">{f.title}</h3>
@@ -314,7 +311,7 @@ export const Home = () => {
         </div>
       </section>
       {/* CoConstruct Section */}
-      <section className="py-20 bg-white border-t border-stone-200">
+      <section className="py-20 bg-limestone-surface border-t border-stone-200">
         <div className="max-w-7xl mx-auto px-6">
           <div className="flex flex-col md:flex-row items-center justify-center gap-12 md:gap-24">
             <a
@@ -335,7 +332,7 @@ export const Home = () => {
               href="https://coconstruct.com/skins/default/"
               target="_blank"
               rel="noopener noreferrer"
-              className="bg-sky-900 text-white px-6 py-3 rounded-lg text-xl font-medium hover:bg-[#356b85] transition-all shadow-lg flex items-center justify-center min-w-[240px]"
+              className="bg-stone-900 text-white px-6 py-3 rounded-lg text-xl font-medium hover:bg-stone-800 transition-all shadow-lg flex items-center justify-center min-w-[240px]"
             >
               Customer Portal
             </a>
