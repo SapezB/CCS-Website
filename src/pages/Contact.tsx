@@ -15,11 +15,11 @@ export const Contact = () => {
 
   const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
   const submission = useRef<{ details: string; id: string } | null>(null);
-  const canSubmit = enquiriesEnabled && acceptedPrivacy && status !== "sending";
+  const canSubmit = enquiriesEnabled && status !== "sending";
 
   async function submitEnquiry(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!canSubmit) return;
+    if (!canSubmit || !acceptedPrivacy) return;
 
     const form = event.currentTarget;
     const details = Object.fromEntries(new FormData(form));

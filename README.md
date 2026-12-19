@@ -32,15 +32,16 @@ Before launch, confirm the public contact details, client portal, company copy, 
 
 ## Cloudflare enquiry code
 
-The enquiry form is enabled by building with `VITE_ENABLE_ENQUIRIES=true`.
-Keep this unset for the GitHub Pages build while it serves the public site.
-An enabled build must be served by the ToSap Worker so the same-origin
-`POST /api/enquiries` route is available.
+Wrangler uses the custom build command in `wrangler.jsonc` to enable the
+enquiry form automatically on `wrangler dev` and `wrangler deploy`.
+A plain `npm run build` keeps the form disabled by default for static hosts
+such as GitHub Pages, where the same-origin `POST /api/enquiries` route is
+unavailable. For Cloudflare Workers Builds, keep `npx wrangler deploy` as
+the deploy command so Wrangler runs the custom build.
 
 For local testing with Wrangler and an isolated D1 database:
 
 ```sh
-VITE_ENABLE_ENQUIRIES=true npm run build
 npx wrangler d1 migrations apply tosap-enquiries --local
 npx wrangler dev
 ```
@@ -48,8 +49,8 @@ npx wrangler dev
 Before the first remote deployment, replace the placeholder D1 database ID in
 `wrangler.jsonc` with the ID of the ToSap database. Apply the migration with
 `npx wrangler d1 migrations apply tosap-enquiries --remote` against that database.
-Build with the production site origin and root base path, then deploy the Worker
-and attach the confirmed custom domain. Configure the public GitHub Pages
+Set `VITE_SITE_URL` to the production origin when deploying with
+`npx wrangler deploy`, then attach the confirmed custom domain. Configure the public GitHub Pages
 deployment separately when switching traffic.
 
 D1 stores the submission before sending an optional notification. Set

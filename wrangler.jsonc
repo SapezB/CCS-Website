@@ -2,6 +2,10 @@
   "name": "tosap-construction-services",
   "main": "worker/index.ts",
   "compatibility_date": "2026-12-18",
+  "build": {
+    "command": "VITE_BASE=/ VITE_ENABLE_ENQUIRIES=true npm run build",
+    "watch_dir": ["src", "scripts", "index.html", "vite.config.ts"]
+  },
   "assets": {
     "directory": "./dist",
     "html_handling": "force-trailing-slash",
