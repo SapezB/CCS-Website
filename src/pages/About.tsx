@@ -117,10 +117,10 @@ export const About = () => {
             </h2>
             <div className="space-y-6 text-stone-600 text-lg leading-relaxed">
               <p>
-                For over ten years, ToSap Construction Services has been
-                transforming homes and businesses across London. We’ve built our
-                reputation on a foundation of quality craftsmanship, client
-                focus, and transparent communication.
+                ToSap Construction Services is a new company led by an owner
+                with over ten years of experience in the construction industry.
+                We bring that experience to homes and businesses across London,
+                with an emphasis on quality craftsmanship and clear communication.
               </p>
               <p>
                 From our early beginnings, we’ve remained committed to providing
@@ -221,7 +221,7 @@ export const About = () => {
               {
                 icon: <Award size={32} />,
                 title: "Experience and Expertise",
-                desc: "Over two decades of experience in the London construction market.",
+                desc: "Led by an owner with over ten years of hands-on construction experience.",
               },
               {
                 icon: <Users size={32} />,

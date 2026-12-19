@@ -7,6 +7,8 @@ import {
   Calendar,
   CheckCircle2,
   ArrowRight,
+  ChevronLeft,
+  ChevronRight,
   X,
   Search,
 } from "lucide-react";
@@ -53,6 +55,15 @@ export const ProjectDetail = () => {
     dynamicImages.length > 0 ? dynamicImages[0] : project.mainImage;
   const galleryImages =
     dynamicImages.length > 1 ? dynamicImages.slice(1) : project.gallery;
+  const projectImages = [mainImage, ...galleryImages];
+
+  function moveImage(direction: -1 | 1) {
+    setSelectedImage((current) => {
+      const index = current ? projectImages.indexOf(current) : -1;
+      if (index === -1) return current;
+      return projectImages[(index + direction + projectImages.length) % projectImages.length];
+    });
+  }
 
   const nextProject =
     projectsData[(projectsData.indexOf(project) + 1) % projectsData.length];
@@ -63,13 +74,27 @@ export const ProjectDetail = () => {
       <AnimatePresence>
         {selectedImage && (
           <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-label={`${project.title} photo gallery`}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setSelectedImage(null)}
-            className="fixed inset-0 z-[100] bg-stone-900/95 flex items-center justify-center p-4 md:p-12 cursor-zoom-out"
+            onKeyDown={(event) => {
+              if (event.key === "Escape") {
+                setSelectedImage(null);
+              } else if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+                event.preventDefault();
+                moveImage(event.key === "ArrowLeft" ? -1 : 1);
+              }
+            }}
+            className="fixed inset-0 z-[100] bg-stone-900/95 flex items-center justify-center px-14 py-16 md:px-20 cursor-zoom-out"
           >
             <motion.button
+              type="button"
+              aria-label="Close photo gallery"
+              autoFocus
               initial={{ opacity: 0, scale: 0.8 }}
               animate={{ opacity: 1, scale: 1 }}
               className="absolute top-8 right-8 text-white hover:text-stone-300 transition-colors z-[110]"
@@ -80,13 +105,39 @@ export const ProjectDetail = () => {
             >
               <X size={32} />
             </motion.button>
+            {projectImages.length > 1 && (
+              <>
+                <button
+                  type="button"
+                  aria-label="Previous photo"
+                  className="absolute left-2 md:left-6 z-10 grid size-11 place-items-center rounded-full bg-black/50 text-white hover:bg-black/75 cursor-pointer"
+                  onClick={(event) => {
+                    event.stopPropagation();
+                    moveImage(-1);
+                  }}
+                >
+                  <ChevronLeft size={28} />
+                </button>
+                <button
+                  type="button"
+                  aria-label="Next photo"
+                  className="absolute right-2 md:right-6 z-10 grid size-11 place-items-center rounded-full bg-black/50 text-white hover:bg-black/75 cursor-pointer"
+                  onClick={(event) => {
+                    event.stopPropagation();
+                    moveImage(1);
+                  }}
+                >
+                  <ChevronRight size={28} />
+                </button>
+              </>
+            )}
             <motion.img
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.9 }}
               src={selectedImage}
-              alt="Enlarged view"
-              className="max-w-full max-h-full object-contain rounded-lg shadow-2xl"
+              alt={`${project.title} photo ${projectImages.indexOf(selectedImage) + 1} of ${projectImages.length}`}
+              className="max-w-full max-h-full object-contain rounded-lg shadow-2xl cursor-default"
               onClick={(e) => e.stopPropagation()}
             />
           </motion.div>
